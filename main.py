@@ -17,6 +17,11 @@ EXCUSE = (
 MAX_CHARS = 160
 
 
+def terms_are_stated(line):
+    """The punchline is a negotiation, so the terms must close the line."""
+    return line.endswith("or the right one joins it.")
+
+
 def check(line):
     """Mirror the sealed gate: UTF-8, 1-160 chars, one non-blank line."""
     if not isinstance(line, str):
@@ -27,6 +32,8 @@ def check(line):
         raise ValueError("entry must be a single line")
     if not line.strip() or line != line.strip():
         raise ValueError("entry must not be blank or padded")
+    if not terms_are_stated(line):
+        raise ValueError("entry must end on the machine's terms")
     line.encode("utf-8")
     return line
 
